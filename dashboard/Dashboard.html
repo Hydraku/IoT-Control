@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCB Fabricator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="page-login" class="page active">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-logo">
+          <svg fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M8 4v16M16 4v16M2 12h20" />
+          </svg>
+        </div>
+        <div class="login-title">PCB Fabricator</div>
+        <div class="login-sub">Enter your device IP address to connect</div>
+
+        <label class="field-label" for="login-ip">Device IP Address</label>
+        <input class="field-input" type="text" id="login-ip" placeholder="e.g. 192.168.1.101"
+          onkeydown="if(event.key==='Enter') doLogin()" />
+
+        <div class="login-hint-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            class="bi bi-lightbulb-fill" viewBox="0 0 16 16">
+            <path
+              d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13h-5a.5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m3 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1-.5-.5" />
+          </svg> Find the IP address in your <strong>Arduino Serial Monitor</strong> after the ESP32 connects to WiFi.
+        </div>
+
+        <button class="login-btn" id="login-btn" onclick="doLogin()"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+            height="16" fill="currentColor" class="bi bi-key-fill" viewBox="0 0 16 16">
+            <path
+              d="M3.5 11.5a3.5 3.5 0 1 1 3.163-5H14L15.5 8 14 9.5l-1-1-1 1-1-1-1 1-1-1-1 1H6.663a3.5 3.5 0 0 1-3.163 2M2.5 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+          </svg> &nbsp; Login</button>
+        <div class="login-err" id="login-err"></div>
+      </div>
+      <div class="login-footer">PCB Fabricator · ESP32-WROOM-32</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dash" class="page">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="tb-icon">
+          <svg fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M8 4v16M16 4v16M2 12h20" />
+          </svg>
+        </div>
+        <div>
+          <div class="tb-title">PCB Fabricator</div>
+          <div class="tb-sub">ESP32 - Atmega328p</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="conn-chip">
+          <div class="conn-dot"></div>
+          <span id="conn-ip">--</span>
+        </div>
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="logout-btn" onclick="doLogout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="dash-body">
+
+      <!-- Main content -->
+      <div class="dash-main">
+
+        <!-- Live Status -->
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-ico green">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Live Status</div>
+              <div class="card-sub">Real-time machine readings</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stat-grid">
+              <div class="stat-card" id="mc-phase">
+                <div class="stat-lbl">Current Step</div>
+                <div class="stat-val" id="m-phase">Idle</div>
+              </div>
+              <div class="stat-card" id="mc-timer">
+                <div class="stat-lbl">Time Left</div>
+                <div class="stat-val big" id="m-timer">--</div>
+              </div>
+              <div class="stat-card" id="mc-m1">
+                <div class="stat-lbl">Etching Unit</div>
+                <div class="stat-val" id="m-m1">OFF</div>
+              </div>
+              <div class="stat-card" id="mc-m2">
+                <div class="stat-lbl">Travelator</div>
+                <div class="stat-val" id="m-m2">OFF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequence Progress -->
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-ico orange">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Sequence Progress</div>
+              <div class="card-sub">3 stages · 60 seconds total</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="phases">
+              <div class="phase-box" id="sp0">
+                <div class="ph-num">1</div>
+                <div class="ph-name">ETCHING</div>
+                <div class="ph-dur">20s</div>
+              </div>
+              <div class="phase-box" id="sp1">
+                <div class="ph-num">2</div>
+                <div class="ph-name">DELAY</div>
+                <div class="ph-dur">20s</div>
+              </div>
+              <div class="phase-box" id="sp2">
+                <div class="ph-num">3</div>
+                <div class="ph-name">TRAVEL</div>
+                <div class="ph-dur">20s</div>
+              </div>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" id="seq-fill"></div>
+            </div>
+            <div class="prog-labels">
+              <span class="prog-lbl">0s</span>
+              <span class="prog-lbl" id="seq-pct">0 / 60s</span>
+              <span class="prog-lbl">60s</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dash-main -->
+
+      <!-- Sidebar -->
+      <aside class="dash-side">
+
+        <!-- Control Machine -->
+        <div class="side-section">
+          <div class="side-title">Control Machine</div>
+
+          <div class="locked-notice" id="locked-notice">
+            <i class="bi bi-lock-fill"></i> Connect to hardware to enable controls
+          </div>
+
+          <button class="ctrl-btn start" id="btn-main" onclick="handleMain()" disabled>
+            <i class="bi bi-play-fill"></i> Start Sequence
+          </button>
+          <button class="ctrl-btn reset" id="btn-reset" onclick="handleReset()" disabled>
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="side-log">
+          <div class="side-title">Activity Log</div>
+          <div class="log-scroll" id="log"></div>
+        </div>
+
+      </aside>
+
+    </div><!-- /dash-body -->
+  </div><!-- /page-dash -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+
+This directory is intended for project specific (private) libraries.
+PlatformIO will compile them to static libraries and link into the executable file.
+
+**  Example of important files, private libraries **
+
+
+|--lib
+|  |
+|  |--avr
+|  |  |--bootloaders
+|  |  |--libraries
+|  |  |--cores\MCUdude_corefiles
+|  |     |- eg.c
+|  |     |- eg.h
+|  |  |--script
+|  |  |--svd
+|  |  |--travis-ci
+|  |  |--variants
+|  |  |--boards.txt
+|  |  |--platform.txt
+|  |  |--programmers.txt
+|  |  |- MCUdude_MiniCore_index.json  https://github.com/MCUdude/MiniCore/tree/master
+|  |
+|  |- README --> THIS FILE
+|
+|- platformio.ini
+|--src
+   |- main.c
+
+Example contents of `src/main.c` using avr:
+```
+#include <avr/io.h>
+#include <avr/interrupt.h>
+
+int main (void)
+{
+  
+}
+
